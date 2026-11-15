@@ -27,7 +27,37 @@ Results are from the **player’s perspective**. `determine_winner(player, compu
 
 ### Agreed plan
 
-Before implementation, predict one matchup and explain it with your local coding agent. Discuss a short plan and checks. Once it makes sense, ask the agent to replace this paragraph with the agreed plan, preserving the expected results above. Continue in the same chat.
+### Agreed plan
+
+The selected customer is a casual player who wants a simple and easy-to-use Rock, Paper, Scissors game against the computer.
+
+**Scope comparison:**
+
+- **Scope 1 — Basic Game:** Allow the player to choose rock, paper, or scissors, generate a computer move, determine the winner, and display the result.
+- **Scope 2 — Expanded Game:** Add features such as scoring, player accounts, saved game history, and statistics.
+
+**Decision:** We will focus on Scope 1 because it provides the essential game experience and keeps the project small, manageable, and easy to test. Scope 2 features will remain outside the current project.
+
+**Implementation plan:**
+
+1. Implement the `determine_winner(player, computer)` function in `game.py`.
+2. Compare the player's move with the computer's move.
+3. Return `win`, `lose`, or `tie` based on the nine possible combinations.
+4. Display both moves and the correct result through the existing interface.
+5. Allow the player to start another independent round.
+6. Reject missing or unsupported moves with an HTTP 400 response and a helpful error message.
+
+**Testing plan:**
+
+- Unit test all nine possible move combinations using literal expected results.
+- Integration test a real game round and verify both moves and the result.
+- Integration test invalid and missing inputs.
+- End-to-end test a real browser round and replay.
+- Run `.venv/bin/python check.py` to perform formatting, code analysis, automated tests, and browser checks.
+
+**Design decisions:**
+
+We will keep the existing Flask server and supplied interface. We will not add a database, accounts, scoring, saved history, or additional frameworks. The priority is to make one complete round work correctly before considering future improvements.
 
 ### Checks
 
