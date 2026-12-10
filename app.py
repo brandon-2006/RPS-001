@@ -1,4 +1,3 @@
-
 """RPS-001: Rock, Paper, Scissors with user accounts and private history."""
 
 import os
@@ -7,10 +6,7 @@ import sqlite3
 from functools import wraps
 from pathlib import Path
 
-from flask import (
-    Flask, render_template, request, redirect,
-    url_for, session, g, flash
-)
+from flask import Flask, render_template, request, redirect, url_for, session, g, flash
 from werkzeug.security import generate_password_hash, check_password_hash
 
 import game
@@ -20,9 +16,7 @@ app.secret_key = os.environ.get(
     "SECRET_KEY", "local-development-key-change-before-deployment"
 )
 
-app.config["DATABASE"] = str(
-    Path(app.instance_path) / "rps.sqlite3"
-)
+app.config["DATABASE"] = str(Path(app.instance_path) / "rps.sqlite3")
 
 MOVES = {"rock": "✊", "paper": "✋", "scissors": "✌"}
 
@@ -34,6 +28,7 @@ RESULTS = {
 
 
 # DATABASE CONNECTION
+
 
 def get_db():
     if "db" not in g:
@@ -81,6 +76,7 @@ with app.app_context():
 
 # LOGIN PROTECTION
 
+
 def login_required(view):
     @wraps(view)
     def wrapped_view(**kwargs):
@@ -93,6 +89,7 @@ def login_required(view):
 
 
 # MAIN GAME
+
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -152,6 +149,7 @@ def index():
 
 # REGISTER
 
+
 @app.route("/register", methods=["GET", "POST"])
 def register():
     if request.method == "POST":
@@ -189,20 +187,23 @@ def register():
 
 # LOGIN
 
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
 
-        user = get_db().execute(
-            "SELECT * FROM users WHERE username = ?",
-            (username,),
-        ).fetchone()
+        user = (
+            get_db()
+            .execute(
+                "SELECT * FROM users WHERE username = ?",
+                (username,),
+            )
+            .fetchone()
+        )
 
-        if user is None or not check_password_hash(
-            user["password_hash"], password
-        ):
+        if user is None or not check_password_hash(user["password_hash"], password):
             flash("Incorrect username or password.")
             return render_template("login.html")
 
@@ -217,6 +218,7 @@ def login():
 
 # LOGOUT
 
+
 @app.route("/logout")
 def logout():
     session.clear()
@@ -226,23 +228,29 @@ def logout():
 
 # PRIVATE GAME HISTORY
 
+
 @app.route("/history")
 @login_required
 def history():
-    records = get_db().execute(
-        """
+    records = (
+        get_db()
+        .execute(
+            """
         SELECT *
         FROM game_history
         WHERE user_id = ?
         ORDER BY created_at DESC, id DESC
         """,
-        (session["user_id"],),
-    ).fetchall()
+            (session["user_id"],),
+        )
+        .fetchall()
+    )
 
     return render_template("history.html", records=records)
 
 
 # ACCOUNT SETTINGS
+
 
 @app.route("/account", methods=["GET", "POST"])
 @login_required
