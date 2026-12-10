@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Game History - RPS-001</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main>
+        <h1>Your Game History</h1>
+        <p>Welcome, {{ session.username }}.</p>
+
+        {% if records %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Your Move</th>
+                        <th>Computer</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                        <tr>
+                            <td>{{ record.created_at }}</td>
+                            <td>{{ record.player_move|capitalize }}</td>
+                            <td>{{ record.computer_move|capitalize }}</td>
+                            <td>{{ record.outcome|capitalize }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>You haven't played any games yet.</p>
+        {% endif %}
+
+        <p><a href="{{ url_for('index') }}">Back to game</a></p>
+        <p><a href="{{ url_for('account') }}">Account settings</a></p>
+        <p><a href="{{ url_for('logout') }}">Sign out</a></p>
+    </main>
+</body>
+</html>

@@ -184,3 +184,4 @@ Account registration, saved history, scoring, and account management are outside
 5. Complete keyboard and phone checks.
 6. Obtain classmate feedback.
 7. Record actual revisions and test results.
+7. Record actual revisions and test results.

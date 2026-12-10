@@ -12,6 +12,23 @@
         <p class="eyebrow">A small game. Your next big idea.</p>
         <h1>Rock, Paper,<br><span>Scissors.</span></h1>
         <p class="intro">You versus the computer. One move, one round.</p>
+
+<div class="account-nav">
+    {% if session.get('user_id') %}
+        <p>Signed in as <strong>{{ session.username }}</strong></p>
+        <a href="{{ url_for('history') }}">Game History</a> |
+        <a href="{{ url_for('account') }}">Account Settings</a> |
+        <a href="{{ url_for('logout') }}">Sign Out</a>
+    {% else %}
+        <a href="{{ url_for('login') }}">Sign In</a> |
+        <a href="{{ url_for('register') }}">Create Account</a>
+    {% endif %}
+</div>
+
+{% for message in get_flashed_messages() %}
+    <p class="notice">{{ message }}</p>
+{% endfor %}
+
       </header>
 
       <section class="game" aria-labelledby="game-heading">
