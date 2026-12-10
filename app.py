@@ -23,7 +23,7 @@ MOVES = {"rock": "✊", "paper": "✋", "scissors": "✌"}
 RESULTS = {
     "win": ("You win!", "Nice move. Ready for another round?"),
     "lose": ("Computer wins", "A rematch is one click away."),
-    "tie": ("It's a tie", "Great minds think alike. Try again?"),
+    "tie": ("It’s a tie", "Great minds think alike. Try again?"),
 }
 
 
@@ -31,6 +31,7 @@ RESULTS = {
 
 
 def get_db():
+    """Open and return the application's database connection."""
     if "db" not in g:
         Path(app.instance_path).mkdir(parents=True, exist_ok=True)
         g.db = sqlite3.connect(app.config["DATABASE"])
@@ -40,13 +41,15 @@ def get_db():
 
 
 @app.teardown_appcontext
-def close_db(error=None):
+def close_db(_error=None):
+    """Close the database connection when the application context ends."""
     db = g.pop("db", None)
     if db is not None:
         db.close()
 
 
 def init_db():
+    """Create the database tables if they do not already exist."""
     db = get_db()
 
     db.executescript("""
@@ -78,8 +81,11 @@ with app.app_context():
 
 
 def login_required(view):
+    """Require users to sign in before accessing a protected view."""
+
     @wraps(view)
     def wrapped_view(**kwargs):
+        """Check authentication before calling the protected view."""
         if "user_id" not in session:
             flash("Please sign in to access that page.")
             return redirect(url_for("login"))
@@ -93,6 +99,7 @@ def login_required(view):
 
 @app.route("/", methods=["GET", "POST"])
 def index():
+    """Handle game rounds and save signed-in users' results."""
     player = computer = outcome = None
     unfinished = False
     error = None
@@ -152,6 +159,7 @@ def index():
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
+    """Register a new user account and start the user's session."""
     if request.method == "POST":
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
@@ -190,6 +198,7 @@ def register():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    """Authenticate a user and start their session."""
     if request.method == "POST":
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
@@ -221,6 +230,7 @@ def login():
 
 @app.route("/logout")
 def logout():
+    """End the current user's session."""
     session.clear()
     flash("You have signed out.")
     return redirect(url_for("index"))
@@ -232,6 +242,7 @@ def logout():
 @app.route("/history")
 @login_required
 def history():
+    """Display the signed-in user's private game history."""
     records = (
         get_db()
         .execute(
@@ -255,6 +266,7 @@ def history():
 @app.route("/account", methods=["GET", "POST"])
 @login_required
 def account():
+    """Display and update the signed-in user's account settings."""
     if request.method == "POST":
         username = request.form.get("username", "").strip()
 
