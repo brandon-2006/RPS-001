@@ -133,3 +133,135 @@ In **your GitHub repository → Pull requests → New pull request**, use base `
 **Done:** the game works locally, the PR is merged, its issue is closed, and the spec links to code and actual checks. Return to the **class terminal running the game** and stop it with Ctrl+C. No website deployment or extra reflection document is required.
 
 **Next, with less guidance:** [choose another small feature](NEXT.md). Try first-to-two scoring, explain why a move won, or personalize the game. Choose one, write your own short request and test plan, and use a separate issue/PR.
+
+## Creative Project Concept Comparison
+
+I considered two possible creative programming projects.
+
+### Concept 1: RPS Prediction Playground (Game)
+
+A Rock Paper Scissors application where users can create accounts, play against computer strategies, save game results, and review their private game history through a dashboard.
+
+- **Audience:** Beginner programmers and people who enjoy simple strategy games.
+- **Useful interaction:** Play Rock Paper Scissors against the computer.
+- **Saved records:** Wins, losses, draws, and game results.
+- **Dashboard:** View personal scores and previous games.
+- **Account maintenance:** Update account information and password.
+
+### Concept 2: Personal Task Tracker (Non-Game)
+
+A web application where users create accounts, manage personal tasks, save completed tasks, and view their progress through a private dashboard.
+
+- **Audience:** Students who want to organize their assignments and responsibilities.
+- **Useful interaction:** Create, edit, and complete tasks.
+- **Saved records:** Task descriptions, deadlines, and completion status.
+- **Dashboard:** View active and completed tasks.
+- **Account maintenance:** Update account information and password.
+
+### Final Project Selection
+
+I chose the RPS Prediction Playground because it offers an opportunity to explore game logic, computer strategies, testing, and saved user results.
+
+It is also a manageable project that allows me to practice programming concepts while building a useful interactive application.
+
+The Personal Task Tracker is a reasonable alternative, but I am more interested in exploring the programming challenges involved in game development.
+
+## Five User Stories
+
+1. **Account Access:** As a player, I want to create an account and log in so that my game records are private.
+
+2. **Game Interaction:** As a player, I want to play Rock Paper Scissors against the computer so that I can enjoy the game and test different strategies.
+
+3. **Saved Results:** As a player, I want my wins, losses, and draws to be saved so that I can track my performance.
+
+4. **Private Dashboard:** As a player, I want to view my previous games and statistics so that I can understand my progress.
+
+5. **Account Maintenance:** As a player, I want to update my username and password so that I can maintain my account.
+
+## Technology Stack
+
+The RPS Prediction Playground uses the following technologies:
+
+- **Python:** Handles the game logic and server-side functionality.
+- **Flask:** Provides the web application framework.
+- **HTML:** Structures the application pages.
+- **CSS:** Styles the user interface.
+- **Pytest:** Runs automated unit tests.
+- **Playwright:** Tests browser interactions and application behavior.
+- **Git and GitHub:** Manage source code, version control, and collaboration.
+
+## Architecture Sketch
+
+The application follows a client-server architecture.
+
+```text
+        PLAYER
+           |
+           v
+    WEB BROWSER
+           |
+           v
+    FLASK APPLICATION
+         (app.py)
+           |
+     +-----+------+
+     |     |      |
+     v     v      v
+  ACCOUNT GAME  DASHBOARD
+  ACCESS  LOGIC  & HISTORY
+     |     |      |
+     +-----+------+
+           |
+           v
+      DATA STORAGE
+           |
+     +-----+------+
+     |            |
+     v            v
+   USERS      GAME RECORDS
+
+### Data Flow Explanation
+
+1. The player interacts with the application through the browser.
+2. Flask receives the player's request and routes it to the appropriate functionality.
+3. The game logic processes the player's move and determines the result.
+4. Game results are sent to the data storage layer.
+5. The dashboard retrieves saved records to display the player's history and statistics.
+
+Note: Account management, persistent storage, and private dashboards are planned requirements unless otherwise implemented and verified.
+
+## Creative Experiment: Adaptive Computer Opponent
+
+### Research Question
+
+Can an adaptive computer opponent create a more challenging
+and interesting Rock Paper Scissors experience than a
+computer opponent that chooses moves randomly?
+
+### Idea
+
+I want to explore two computer strategies:
+
+1. Random Strategy: The computer randomly chooses rock,
+   paper, or scissors.
+
+2. Adaptive Strategy: The computer tracks the player's
+   previous moves and attempts to predict their next move.
+
+### What I Will Compare
+
+- How often each strategy wins against the player.
+- Whether the adaptive strategy can recognize patterns.
+- Whether the game becomes more challenging.
+- Whether the strategy works correctly across multiple rounds.
+
+### Uncertainty
+
+I am not sure whether tracking previous moves will
+actually make the computer opponent more effective.
+Players may change their patterns, making predictions
+less reliable.
+
+### Status
+
+Planned — the experiment has not yet been conducted.
