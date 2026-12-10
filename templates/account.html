@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Account Settings - RPS-001</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main>
+        <h1>Account Settings</h1>
+        <p>Update your username.</p>
+
+        {% for message in get_flashed_messages() %}
+            <p class="notice">{{ message }}</p>
+        {% endfor %}
+
+        <form method="POST">
+            <label for="username">New username</label>
+            <input id="username" name="username"
+                   value="{{ session.username }}" minlength="3" required>
+            <button type="submit">Update Account</button>
+        </form>
+
+        <p><a href="{{ url_for('history') }}">View Game History</a></p>
+        <p><a href="{{ url_for('index') }}">Back to Game</a></p>
+        <p><a href="{{ url_for('logout') }}">Sign Out</a></p>
+    </main>
+</body>
+</html>
